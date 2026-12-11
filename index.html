@@ -145,11 +145,20 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .cv-eyebrow{font-family:var(--cond);font-weight:600;letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;opacity:.75}
 .cv-names{font-family:var(--display);font-size:clamp(2.2rem,10vw,4.2rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--glow);text-shadow:0 0 14px rgba(255,59,48,.75),0 0 48px rgba(255,59,48,.45)}
 .cv-tap{font-family:var(--cond);font-weight:700;letter-spacing:.4em;text-transform:uppercase;font-size:.85rem;margin-top:1rem;padding:.8rem 1.4rem;border:1px solid rgba(244,233,228,.6);justify-self:center;animation:bob 2.2s ease-in-out infinite}
+/* cover: staggered neon entrance */
+@keyframes cvIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.cv-eyebrow{animation:cvIn 1s ease .3s backwards;letter-spacing:.3em;font-size:.75rem;max-width:20rem;margin-inline:auto;line-height:1.6}
+.cv-names{display:grid;gap:.1rem;font-size:clamp(3rem,15vw,5.8rem);line-height:.95;animation:cvIn 1s ease .8s backwards, flick 4.5s 2s infinite}
+.cv-names .amp{font-family:var(--serif);font-style:italic;font-size:.45em;line-height:1;color:var(--paper);text-shadow:none;opacity:.85}
+.cv-tap{animation:cvIn 1s ease 1.4s backwards, bob 2.2s ease-in-out 2.4s infinite}
+.cv-sound{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.5;margin-top:-.3rem;animation:cvIn 1s ease 1.8s backwards}
+@media (prefers-reduced-motion:reduce){.cv-eyebrow,.cv-names,.cv-tap,.cv-sound{animation:none}}
 @media (max-width:520px){.name{font-size:3.6rem}.title{font-size:2.3rem}}
 @media (max-height:720px){#s6 .inner{padding-block:1rem}.ev{padding:.5rem .8rem}.count{margin:.2rem 0}.count strong{font-size:1.6rem}.after{margin-top:.2rem}.card{gap:.4rem}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   [data-r]{transition:none}.beam,.date,.hint{animation:none}
+@media (max-width:520px){.name{font-size:3.6rem}.title{font-size:2.3rem}}
 }
 </style>
 </head>
@@ -158,10 +167,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
   <div class="cv-in">
-    <div class="cv-eyebrow">You are invited</div>
-    <div class="cv-names"><span data-name="groom">Ravinder</span> &amp; <span data-name="bride">Ruchi</span></div>
-    <div class="cv-tap">Tap to open</div>
-  </div>
+  <div class="cv-eyebrow">You are invited to the wedding of</div>
+  <div class="cv-names"><span data-name="groom">Ravinder</span><i class="amp">&amp;</i><span data-name="bride">Ruchi</span></div>
+  <div class="cv-tap">Tap to enter</div>
+  <div class="cv-sound">♪ Sound on for the full experience</div>
+</div>
 </div>
 
 <div class="stage" id="stage">
