@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap">
 <style>
-/* Layout: six full-height scenes stacked, one rain/bird canvas fixed above their backgrounds, text on top. */
 :root{
   --red:#e8453c; --red-deep:#c92f2b; --ink:#0b0509; --plum:#2a0f26; --wine:#4a1230;
   --pink:#d86be6; --sky:#9aa8ff; --glow:#ff3b30; --paper:#f4e9e4; --cyan:#58d3ff;
@@ -18,7 +17,6 @@
   --serif:'Playfair Display',Georgia,serif;
   color-scheme:dark;
 }
-/* Batman: full-screen, zoomed, faded background */
 #s2 .inner {
   position: absolute;
   inset: 0;
@@ -30,8 +28,6 @@
   padding: 0;
   display: block;
 }
-
-/* Keep the image centred and let it fill the whole scene */
 #s2 img.figure {
   position: absolute;
   inset: 0;
@@ -49,15 +45,9 @@
   z-index: 0;
 }
 @keyframes batmanZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.16);
-  }
+  from { transform: scale(1); }
+  to { transform: scale(1.16); }
 }
-
-/* Text sits over the image, centred near the bottom */
 #s2 .official,
 #s2 .sub {
   position: absolute;
@@ -68,14 +58,8 @@
   margin: 0;
   text-align: center;
 }
-
-#s2 .official {
-  bottom: calc(10vh + 2.1rem);
-}
-
-#s2 .sub {
-  bottom: 10vh;
-}
+#s2 .official { bottom: calc(10vh + 2.1rem); }
+#s2 .sub { bottom: 10vh; }
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{background:var(--ink);color:var(--paper);font-family:var(--cond);overflow-x:hidden}
@@ -87,11 +71,9 @@ body{background:var(--ink);color:var(--paper);font-family:var(--cond);overflow-x
   display:grid;place-items:center;text-align:center;gap:.9rem}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-/* reveal: visible by default, only hidden once JS marks it as below the fold */
 [data-r]{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 [data-r].pre{opacity:0;transform:translateY(24px);filter:blur(6px)}
 
-/* 1 title */
 #s1{background:linear-gradient(180deg,var(--red) 0%,var(--red) 70%,#b3283a 100%);color:var(--ink)}
 .name{position:absolute;top:50%;font-family:var(--display);font-size:clamp(5rem,26vh,15rem);line-height:.85;
   writing-mode:vertical-rl;text-transform:uppercase;color:#0b0509;letter-spacing:.01em;z-index:2;white-space:nowrap}
@@ -103,9 +85,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .hint{position:absolute;bottom:1.4rem;left:0;right:0;text-align:center;z-index:2;font-weight:600;letter-spacing:.4em;font-size:.7rem;text-transform:uppercase;opacity:.7;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
-/* 2 official */
 #s2{background:radial-gradient(120% 90% at 50% 20%,#e8453c 0%,#8c2a4a 45%,#2a0f26 100%)}
-.figure{width:min(78vw,420px);filter:drop-shadow(0 0 40px rgba(88,211,255,.18))} /* fallback for figure styles outside the Batman scene */
+.figure{width:min(78vw,420px);filter:drop-shadow(0 0 40px rgba(88,211,255,.18))}
 .pw{position:relative;width:min(70vw,340px);aspect-ratio:4/5;border-radius:999px 999px 20px 20px;filter:drop-shadow(-10px -8px 26px rgba(88,211,255,.38))}
 .pw img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .pw::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(75% 60% at 12% 8%,rgba(88,211,255,.32),rgba(88,211,255,0) 70%);mix-blend-mode:screen}
@@ -114,30 +95,28 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .official{font-family:var(--display);font-size:clamp(1.6rem,5vw,2.6rem);color:var(--red);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 18px rgba(232,69,60,.6)}
 .sub{letter-spacing:.38em;font-size:.72rem;text-transform:uppercase;opacity:.75;font-weight:600}
 
-/* 3 skyline */
 #s3{background:linear-gradient(180deg,#2a0f26 0%,#6b1d3f 55%,#c23a5c 100%);align-items:end}
 #sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .beam{transform-origin:50% 100%;mix-blend-mode:screen}
 .beam.a{animation:sway 7s ease-in-out infinite alternate}
 .beam.b{animation:sway 9s ease-in-out infinite alternate-reverse}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+#signal{opacity:0;transition:opacity .8s ease}
+#signal.show{opacity:1}
 .cap3{position:absolute;z-index:2;bottom:max(2rem,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--display);font-size:clamp(1.3rem,4vw,2rem);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 20px #000}
 
-/* 4 transition */
 #s4{background:linear-gradient(180deg,var(--red) 0%,var(--red) 70%,#b3283a 100%);color:var(--ink)}
 #s1b{background:radial-gradient(110% 80% at 50% 40%,#16122a 0%,#0c0916 55%,#07040c 100%)}
 .never{letter-spacing:.32em;font-size:clamp(.7rem,2.4vw,1rem);text-transform:uppercase;font-weight:600;color:#c9d0ff;opacity:.85}
 .wed{font-family:var(--display);font-size:clamp(2.6rem,10vw,5.6rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--glow);text-shadow:0 0 14px rgba(255,59,48,.75),0 0 48px rgba(255,59,48,.45)}
 .soft{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,4vw,2rem);color:#2a0f26;opacity:.85}
 
-/* 5 date */
 #s5{background:radial-gradient(90% 70% at 50% 50%,#3a0f24 0%,#1a0813 60%,#0b0509 100%)}
 .date{font-family:var(--display);font-size:clamp(3.4rem,17vw,9rem);line-height:1;color:var(--glow);letter-spacing:.03em;
   text-shadow:0 0 12px rgba(255,59,48,.8),0 0 40px rgba(255,59,48,.55),0 0 90px rgba(255,59,48,.35);animation:flick 4.5s infinite}
 @keyframes flick{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.78}48%{opacity:1}52%{opacity:.88}53%{opacity:1}}
 .be{font-family:var(--display);letter-spacing:.3em;font-size:1rem;text-transform:uppercase}
 
-/* 6 details */
 #s6{background:linear-gradient(180deg,#0b0509 0%,#1d0a16 40%,#2d0c1f 100%)}
 .card{width:100%;max-width:420px;display:grid;gap:.6rem}
 .ev{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;text-align:left;padding:.8rem 1rem;
@@ -158,7 +137,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .after{font-family:var(--display);letter-spacing:.25em;color:#8d2a3a;text-transform:uppercase;font-size:1.1rem;margin-top:.8rem}
 
-/* opening cover: the tap on it is what lets the browser play music straight away */
 #cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;cursor:pointer;touch-action:none;
   background:radial-gradient(110% 80% at 50% 40%,#2a0f26 0%,#12060f 60%,#07040c 100%);transition:opacity .7s ease,visibility .7s}
 #cover.gone{opacity:0;visibility:hidden;pointer-events:none}
@@ -172,12 +150,10 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   [data-r]{transition:none}.beam,.date,.hint{animation:none}
-
 }
 </style>
 </head>
 <body>
-
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
@@ -210,11 +186,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <section class="scene" id="s2">
   <div class="inner">
     <div class="pw" id="figWrap" data-r hidden><img id="figPhoto" alt="Our photo"></div>
-    <img
-  src="batman.png"
-  class="figure"
-  alt="Batman silhouette"
-/>
+    <img src="batman.png" class="figure" alt="Batman silhouette" />
     <div class="official" data-r>It's official</div>
     <div class="sub" data-r>We are getting married</div>
   </div>
@@ -227,6 +199,9 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </defs>
     <g class="beam a"><polygon points="250,600 330,600 470,40 420,40" fill="url(#bg)" opacity=".75"/></g>
     <g class="beam b"><polygon points="470,600 550,600 380,40 330,40" fill="url(#bg)" opacity=".75" transform="translate(0,0)"/></g>
+    <image id="signal" x="350" y="153" width="100" height="100"
+           preserveAspectRatio="xMidYMid meet"
+           style="filter:drop-shadow(0 0 10px rgba(255,90,138,.8))"/>
     <g id="city" fill="#10060d"></g>
     <g id="wins" fill="#ffd9a0"></g>
   </svg>
@@ -276,7 +251,7 @@ const CONFIG = {
   groom: "Ravinder",
   bride: "Ruchi",
   dateLabel: "09.03.27",
-  eventTime: "2027-03-09T21:00:00",          // counts down to this moment (your local time)
+  eventTime: "2027-03-09T21:00:00",
   events: [
     { name: "Mehendi", when: "7 Mar · 4 PM",  where: "Mishra Niwas" },
     { name: "Sangeet", when: "8 Mar · 4 PM",  where: "Mishra Niwas" },
@@ -286,20 +261,21 @@ const CONFIG = {
   ],
   venue: { name: "Harsh Vatika", line: "Ram Gadh Taal, Deoria Bypass Rd, Budh Vihar Colony, Gorakhpur" },
   mapsUrl: "https://www.google.com/maps/place/Harsh+Vatika/@26.7096182,83.3999074,17z/data=!3m1!4b1!4m6!3m5!1s0x399143603ae75ef7:0xd0549d90f17282d4!8m2!3d26.7096182!4d83.4024823!16s%2Fg%2F11pcslvmcw?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
-  rsvpUrl: "https://www.google.com/maps/place/M+J+Farm/@30.72219,76.6261051,17z/data=!4m6!3m5!1s0x390fe568a218a525:0xbbe52cba1172d1fd!8m2!3d30.72219!4d76.62868!16s%2Fg%2F11b66cgf9l?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",                  // e.g. https://wa.me/91XXXXXXXXXX
-  soundDefault: true,                         // true = try to start music by itself (browsers need one tap first)
-  autoplay: true,                             // scroll through the scenes on its own
-  holdMs: [3000, 3000, 3000, 3200, 2800, 3000], // how long each scene rests on screen (ms), scenes 1 to 6; the last scene stays
-  glideMs: 2800,                              // how long each slide to the next scene takes (ms); bigger = slower
-  photoSrc: "",                              // optional: your own photo of you two, e.g. "photo.jpg" (same folder). Empty = cloaked figure
-  audioSrc: "music.m4a"                                // optional: your own music file, e.g. "music.mp3". Leave empty for the built-in ambient night sound
+  rsvpUrl: "https://www.google.com/maps/place/M+J+Farm/@30.72219,76.6261051,17z/data=!4m6!3m5!1s0x390fe568a218a525:0xbbe52cba1172d1fd!8m2!3d30.72219!4d76.62868!16s%2Fg%2F11b66cgf9l?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+  soundDefault: true,
+  autoplay: true,
+  holdMs: [3000, 3000, 3000, 3200, 2800, 3000],
+  glideMs: 2800,
+  photoSrc: "",
+  audioSrc: "music.m4a",
+  // PREVIEW placeholder (a small heart). Replace with your own file, e.g. "signal.png"
+  signalSrc: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff8fb0' d='M12 21s-7-4.6-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.4 1 4.5 2.5C11.6 6.5 13 5.5 15 5.5c3.5 0 5 3.5 3.5 6.5C19 16.4 12 21 12 21z'/></svg>"
 };
 /* ================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// fill content
 $$('[data-name="groom"]').forEach(e => e.textContent = CONFIG.groom);
 $$('[data-name="bride"]').forEach(e => e.textContent = CONFIG.bride);
 $('#date').textContent = CONFIG.dateLabel;
@@ -308,10 +284,11 @@ $('#vline').textContent = CONFIG.venue.line;
 $('#dir').href = CONFIG.mapsUrl;
 $('#rsvp').href = CONFIG.rsvpUrl;
 if (CONFIG.photoSrc){ $('#figPhoto').src = CONFIG.photoSrc; $('#figWrap').hidden = false; $('.figure').style.display = 'none'; }
+if (CONFIG.signalSrc) $('#signal').setAttribute('href', CONFIG.signalSrc);
+else $('#signal').remove();
 $('#events').innerHTML = CONFIG.events.map((e,i) =>
   `<div class="ev" data-r><span class="n">0${i+1}</span><div><b>${e.name}</b><span>${e.when} · ${e.where}</span></div></div>`).join('');
 
-// skyline
 (function(){
   let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
   let x = -10, city = '', wins = '';
@@ -326,16 +303,15 @@ $('#events').innerHTML = CONFIG.events.map((e,i) =>
   $('#city').innerHTML = city; $('#wins').innerHTML = wins;
 })();
 
-// scenes are stacked; scrolling cross-dissolves each one in over the previous one
-
-// names drift outward as you scroll
 const names = $$('.name');
 const scenes = $$('.scene'), spacer = $('#spacer');
+const sig = $('#signal');
+const sigScene = scenes.indexOf($('#s3'));
+let sigHere = false, sigTimer = null;
 function layout(){ spacer.style.height = (scenes.length * innerHeight) + 'px'; }
 function update(){
   const t = scrollY / innerHeight;
   scenes.forEach((s, i) => {
-    // the incoming scene fades in over the one below it; the outgoing one stays solid underneath
     const o = i === 0 ? 1 : Math.max(0, Math.min(1, (t - (i - 1) - .12) / .76));
     s.style.opacity = o; s.style.zIndex = i + 1;
     s.style.visibility = o <= 0 ? 'hidden' : 'visible';
@@ -349,6 +325,15 @@ function update(){
       });
     }
   });
+  if (sig){
+    const here = Math.abs(t - sigScene) < .08;
+    if (here !== sigHere){
+      sigHere = here;
+      clearTimeout(sigTimer);
+      if (here) sigTimer = setTimeout(() => sig.classList.add('show'), 1000);
+      else sig.classList.remove('show');
+    }
+  }
   if (!reduce) names.forEach(n => {
     const p = Math.max(-1, Math.min(1, t - scenes.indexOf(n.parentElement)));
     n.style.setProperty('--px', (p * (n.classList.contains('l') ? -1 : 1) * 40) + 'px');
@@ -358,7 +343,6 @@ layout(); update();
 addEventListener('scroll', update, {passive:true});
 addEventListener('resize', () => { layout(); update(); });
 
-// countdown
 function tick(){
   let d = new Date(CONFIG.eventTime) - Date.now();
   if (d < 0) d = 0;
@@ -369,7 +353,6 @@ function tick(){
 }
 tick(); setInterval(tick, 20000);
 
-// rain + night birds
 const cv = $('#fx'), ctx = cv.getContext('2d');
 let W, H, dpr;
 function size(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.width = innerWidth*dpr; H = cv.height = innerHeight*dpr; }
@@ -402,7 +385,6 @@ function frame(t){
 }
 requestAnimationFrame(frame);
 
-// autoplay: glides scene to scene like the reel; any touch, scroll or key press stops it
 let playing = false, timer = null, raf = 0;
 const root = document.documentElement;
 function glide(to, ms){
@@ -437,9 +419,7 @@ function stop(done){
   playing = false; clearTimeout(timer); cancelAnimationFrame(raf); root.style.scrollSnapType = '';
 }
 ['wheel','touchmove','keydown'].forEach(ev => addEventListener(ev, () => { if (playing) stop(false); }, {passive:true}));
-// autoplay is started by openInvite() below
 
-// background sound: your own file if audioSrc is set, otherwise a soft generated night ambience
 let sOn = false, actx = null, master = null, pluck = null, fileAudio = null;
 function buildSynth(){
   const c = actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -483,8 +463,6 @@ function soundOff(){
   if (CONFIG.audioSrc){ fileAudio && fileAudio.pause(); return; }
   clearInterval(pluck); master.gain.cancelScheduledValues(actx.currentTime); master.gain.linearRampToValueAtTime(0, actx.currentTime + .8);
 }
-// opening: the first tap on the cover starts the music and the auto-scroll together (browsers only allow sound after a tap).
-// If the browser happens to allow sound without a tap (some desktops), the cover skips itself.
 const cover = $('#cover');
 let opened = false;
 function openInvite(){
