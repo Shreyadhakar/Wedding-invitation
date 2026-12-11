@@ -103,7 +103,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 #signal{opacity:0;transition:opacity .8s ease}
 #signal.show{opacity:1}
-.cap3{position:absolute;z-index:2;bottom:max(2rem,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--display);font-size:clamp(1.3rem,4vw,2rem);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 20px #000}
+.cap3{position:absolute;z-index:2;bottom:calc(max(2rem,env(safe-area-inset-bottom,0px)) + 1.5cm);left:0;right:0;text-align:center;font-family:var(--display);font-size:clamp(1.3rem,4vw,2rem);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 20px #000}
 
 #s4{background:linear-gradient(180deg,var(--red) 0%,var(--red) 70%,#b3283a 100%);color:var(--ink)}
 #s1b{background:radial-gradient(110% 80% at 50% 40%,#16122a 0%,#0c0916 55%,#07040c 100%)}
